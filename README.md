@@ -1,0 +1,69 @@
+# Jamba2-3B-Turkish architecture ablation (inference only)
+
+Measures how much validation loss rises when one component of the CPT or SFT
+checkpoint is disabled at inference time. No training, no gradients, no weight
+changes: components are disabled by PyTorch forward hooks that are removed
+after every experiment.
+
+## Layout requirement
+
+The scripts reuse loading, tokenization and data code instead of copying it, so
+this repository must be checked out as the `ablation/` folder of
+[mamba-turkish-cptraining](https://github.com/serda-dev/mamba-turkish-cptraining)
+(branch `jamba-cpt`, imports `src.model.load` and `src.data.tokenize_pack`), with
+the `jamba-sft` repository as a sibling of that checkout (`SFT_REPO` in
+`run_ablation.py` / `prepare_eval_data.py`). Checkpoint paths: `checkpoints.py`
+or `JAMBA_CPT_PATH` / `JAMBA_SFT_PATH`.
+
+```bash
+git clone -b jamba-cpt https://github.com/serda-dev/mamba-turkish-cptraining mamba-cpt-tr
+git clone https://github.com/serda-dev/jamba-ablation-test mamba-cpt-tr/ablation
+```
+
+## Files
+
+| file | purpose |
+|---|---|
+| `environment.yml`, `setup_env.sh` | conda env `jamba_ablation` (torch 2.5.1+cu121, mamba-ssm 2.2.4, causal-conv1d 1.5.0.post8, triton 3.1.0, transformers 4.57.6) |
+| `checkpoints.py` | local paths of the CPT (`serda-dev/Jamba2-3B-Turkish@9524af9e`) and SFT (`linguai/Jamba2-3B-Turkish-SFT-v1`) checkpoints |
+| `smoke_test.py` | CUDA, Mamba kernels, tokenizer, checkpoint load, forward pass |
+| `inspect_architecture.py` | layer / module / type / parameter table from the real `JambaForCausalLM` class |
+| `prepare_eval_data.py` | builds the frozen validation sets in `data/` (git-ignored, deterministic, SHA-256 in `data/manifest.json`) |
+| `run_ablation.py` | baseline + attention / mamba / MLP / whole-layer ablations, `--verify` hook checks |
+| `run_all.sh` | full sweep: 2 checkpoints x 2 validation sets, then `report.py` |
+| `report.py` | `results/all_results.csv`, `results/summary.md`, plots in `results/plots/` |
+| `REPORT.md` | technical report |
+
+## Run
+
+```bash
+bash ablation/setup_env.sh                    # once
+conda activate jamba_ablation
+python ablation/smoke_test.py --checkpoint cpt
+python ablation/inspect_architecture.py --checkpoint cpt
+python ablation/prepare_eval_data.py
+python ablation/run_ablation.py --checkpoint cpt --dataset cpt --verify --limit 8
+PY=python bash ablation/run_all.sh            # ~5 h on an RTX 4060 Laptop (8 GB)
+```
+
+`run_ablation.py` imports the CPT repo's `src.model.load` (model/tokenizer) and
+`src.data.tokenize_pack.pack_and_tokenize` (CPT packing), and loads jamba-sft's
+`src/data/format_converter.py` and `src/data/chat_template.py` by file path
+(SFT prompt masking). The jamba-sft checkout path is set in `run_ablation.py`
+and `prepare_eval_data.py` (`SFT_REPO`).
+
+## Where the hooks act
+
+Each decoder layer is pre-norm: `h = x + mixer(input_layernorm(x))`, then
+`out = h + feed_forward(pre_ff_layernorm(h))`.
+
+- attention / mamba: the output of `self_attn` / `mamba` (the residual branch) is set to zero.
+- mlp: the output of `feed_forward` is set to zero.
+- layer: the decoder layer returns its input hidden state unchanged.
+
+The residual stream, both RMSNorms of the layer and all other layers run as usual.
+`--verify` checks that pass-through hooks give a bit-identical loss, that
+zeroing mixer + MLP equals the layer bypass, that `out - x == ffn(norm(x))` when
+the mixer is zeroed, that the loss equals HF's built-in loss, and that the
+baseline is bit-identical after the hooks are removed. Every run also re-runs
+the baseline at the end (`baseline_rerun_drift` in `run_config.json`).

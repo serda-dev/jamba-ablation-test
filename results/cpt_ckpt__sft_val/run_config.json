@@ -1,0 +1,15 @@
+{
+  "checkpoint": "cpt",
+  "checkpoint_path": "/run/media/serda/home_extra/hf-cache/hub/models--serda-dev--Jamba2-3B-Turkish/snapshots/9524af9e857e0359b8a3dad72bc216b65d3c0acd",
+  "dataset": "sft",
+  "data_manifest": "e90ee43d53debee03fbd727b57bc4de72b8571a9b3364b06cbf84baa27b7e9c2",
+  "seq_len": 1024,
+  "limit": 1000000000,
+  "batch_tokens": 2048,
+  "num_batches": 59,
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "experiments": 85,
+  "baseline_rerun_loss": 1.6921207276527457,
+  "baseline_rerun_drift": 0.0
+}

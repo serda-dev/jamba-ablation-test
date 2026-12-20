@@ -1,0 +1,15 @@
+{
+  "checkpoint": "sft",
+  "checkpoint_path": "/run/media/serda/home_extra/models/Jamba2-3B-Turkish-SFT-v1",
+  "dataset": "cpt",
+  "data_manifest": "a1aebd13581b811b9c2ca2d2913b21b9b42d989b8924194447dca89883fc4f34",
+  "seq_len": 1024,
+  "limit": 128,
+  "batch_tokens": 2048,
+  "num_batches": 64,
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "experiments": 85,
+  "baseline_rerun_loss": 1.9874376887100533,
+  "baseline_rerun_drift": 0.0
+}
