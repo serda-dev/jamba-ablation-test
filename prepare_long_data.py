@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 from src.model.load import load_tokenizer  # noqa: E402
 
-from checkpoints import CHECKPOINTS  # noqa: E402
+from checkpoints import CHECKPOINTS, public_path  # noqa: E402
 
 API = "https://tr.wikisource.org/w/api.php"
 WORKS = [
@@ -170,7 +170,7 @@ def main():
     tok = load_tokenizer(CHECKPOINTS["cpt"])
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    manifest = {"source": API, "min_tokens": args.min_tokens, "tokenizer": CHECKPOINTS["cpt"], "works": []}
+    manifest = {"source": API, "min_tokens": args.min_tokens, "tokenizer": public_path(CHECKPOINTS["cpt"]), "works": []}
     for work in WORKS:
         text, pages, orphans = fetch_work(work)
         n_tok = len(tok(text, add_special_tokens=False)["input_ids"])

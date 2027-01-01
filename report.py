@@ -172,7 +172,7 @@ def main() -> None:
         if (PLOTS / f"cpt_vs_sft_{dataset}_val.png").exists():
             md += [f"## CPT vs SFT on {dataset}_val", "", f"![cmp](plots/cpt_vs_sft_{dataset}_val.png)", ""]
     (RESULTS / "summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"wrote {RESULTS / 'summary.md'} and {len(list(PLOTS.glob('*.png')))} plots for {len(runs)} runs")
+    print(f"wrote {(RESULTS / 'summary.md').relative_to(HERE.parent)} and {len(list(PLOTS.glob('*.png')))} plots for {len(runs)} runs")
 
 
 if __name__ == "__main__":

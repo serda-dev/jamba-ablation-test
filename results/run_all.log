@@ -1,5 +1,8 @@
 skip cpt/cpt: already complete
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.51it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.49it/s]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.51it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.49it/s]
 sft/sft: 548 sequences in 59 batches, seq_len=1024, batch_tokens=2048
 [  1/85] baseline       loss=1.3207 delta=+0.0000 tokens=80399 51.5s vram=6.35GiB
 [  2/85] attention_L07  loss=1.3715 delta=+0.0508 tokens=80399 54.2s vram=6.35GiB
@@ -87,7 +90,9 @@ sft/sft: 548 sequences in 59 batches, seq_len=1024, batch_tokens=2048
 [ 84/85] layer_L26      loss=1.8226 delta=+0.5018 tokens=80399 56.4s vram=6.35GiB
 [ 85/85] layer_L27      loss=2.2091 delta=+0.8884 tokens=80399 56.7s vram=6.35GiB
 baseline re-run after all experiments: 1.320705 (drift +0.00e+00)
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 24.37it/s]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 24.37it/s]
 sft/cpt: 128 sequences in 64 batches, seq_len=1024, batch_tokens=2048
 [  1/85] baseline       loss=1.9874 delta=+0.0000 tokens=130944 55.4s vram=6.50GiB
 [  2/85] attention_L07  loss=2.0483 delta=+0.0609 tokens=130944 55.6s vram=6.50GiB
@@ -175,7 +180,10 @@ sft/cpt: 128 sequences in 64 batches, seq_len=1024, batch_tokens=2048
 [ 84/85] layer_L26      loss=2.5000 delta=+0.5126 tokens=130944 59.1s vram=6.50GiB
 [ 85/85] layer_L27      loss=2.9737 delta=+0.9862 tokens=130944 58.6s vram=6.50GiB
 baseline re-run after all experiments: 1.987438 (drift +0.00e+00)
-Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.63it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.61it/s]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.63it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.61it/s]
 cpt/sft: 548 sequences in 59 batches, seq_len=1024, batch_tokens=2048
 [  1/85] baseline       loss=1.6921 delta=+0.0000 tokens=80399 59.7s vram=6.35GiB
 [  2/85] attention_L07  loss=1.7861 delta=+0.0940 tokens=80399 59.4s vram=6.35GiB
@@ -263,4 +271,4 @@ cpt/sft: 548 sequences in 59 batches, seq_len=1024, batch_tokens=2048
 [ 84/85] layer_L26      loss=2.1956 delta=+0.5035 tokens=80399 59.9s vram=6.35GiB
 [ 85/85] layer_L27      loss=2.5915 delta=+0.8994 tokens=80399 60.1s vram=6.35GiB
 baseline re-run after all experiments: 1.692121 (drift +0.00e+00)
-wrote /run/media/serda/home_extra/projects/mamba-cpt-tr/ablation/results/summary.md and 10 plots for 4 runs
+wrote ablation/results/summary.md and 10 plots for 4 runs

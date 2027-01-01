@@ -1,6 +1,6 @@
 {
   "checkpoint": "cpt",
-  "checkpoint_path": "/run/media/serda/home_extra/hf-cache/hub/models--serda-dev--Jamba2-3B-Turkish/snapshots/9524af9e857e0359b8a3dad72bc216b65d3c0acd",
+  "checkpoint_path": "models--serda-dev--Jamba2-3B-Turkish/snapshots/9524af9e857e0359b8a3dad72bc216b65d3c0acd",
   "dataset": "cpt",
   "data_manifest": "a1aebd13581b811b9c2ca2d2913b21b9b42d989b8924194447dca89883fc4f34",
   "seq_len": 1024,
