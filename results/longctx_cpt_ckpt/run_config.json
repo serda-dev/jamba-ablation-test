@@ -1,0 +1,31 @@
+{
+  "checkpoint": "cpt",
+  "checkpoint_path": "/run/media/serda/home_extra/hf-cache/hub/models--serda-dev--Jamba2-3B-Turkish/snapshots/9524af9e857e0359b8a3dad72bc216b65d3c0acd",
+  "lengths": [
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "chunk": 2048,
+  "docs": [
+    {
+      "title": "Nutuk",
+      "tokens": 131072
+    },
+    {
+      "title": "Girid Cezire Tarihi",
+      "tokens": 131072
+    },
+    {
+      "title": "Devlet Memurları Kanunu",
+      "tokens": 131072
+    },
+    {
+      "title": "Sevr Antlaşması",
+      "tokens": 131072
+    }
+  ],
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

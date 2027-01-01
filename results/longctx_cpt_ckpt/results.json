@@ -1,0 +1,594 @@
+[
+  {
+    "experiment_id": "baseline",
+    "checkpoint": "CPT",
+    "context_len": 16384,
+    "disabled": "none",
+    "baseline_loss": 2.493997796859373,
+    "loss": 2.493997796859373,
+    "delta_loss": 0.0,
+    "perplexity": 12.109591164756168,
+    "evaluated_tokens": 524256,
+    "windows": 32,
+    "eval_duration_s": 275.2220935821533,
+    "tokens_per_s": 1904.8470752349338,
+    "peak_vram_gib": 6.442844390869141,
+    "chunk": 2048,
+    "start_layer": 0,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.73875093460083,
+        "tokens": 32736
+      },
+      "1024-4096": {
+        "loss": 2.421532154083252,
+        "tokens": 98304
+      },
+      "4096-16384": {
+        "loss": 2.4917380809783936,
+        "tokens": 393216
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07",
+    "checkpoint": "CPT",
+    "context_len": 16384,
+    "disabled": "L7",
+    "baseline_loss": 2.493997796859373,
+    "loss": 2.913640779044012,
+    "delta_loss": 0.419642982184639,
+    "perplexity": 18.42375342451819,
+    "evaluated_tokens": 524256,
+    "windows": 32,
+    "eval_duration_s": 209.06222987174988,
+    "tokens_per_s": 2507.6552580617126,
+    "peak_vram_gib": 6.434177398681641,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.899620294570923,
+        "tokens": 32736
+      },
+      "1024-4096": {
+        "loss": 2.7142333984375,
+        "tokens": 98304
+      },
+      "4096-16384": {
+        "loss": 2.964660167694092,
+        "tokens": 393216
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L21",
+    "checkpoint": "CPT",
+    "context_len": 16384,
+    "disabled": "L21",
+    "baseline_loss": 2.493997796859373,
+    "loss": 3.0525702912919255,
+    "delta_loss": 0.5585724944325525,
+    "perplexity": 21.169686816409463,
+    "evaluated_tokens": 524256,
+    "windows": 32,
+    "eval_duration_s": 78.24364686012268,
+    "tokens_per_s": 6700.301187867945,
+    "peak_vram_gib": 6.410900115966797,
+    "chunk": 2048,
+    "start_layer": 21,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.0914056301116943,
+        "tokens": 32736
+      },
+      "1024-4096": {
+        "loss": 3.001438856124878,
+        "tokens": 98304
+      },
+      "4096-16384": {
+        "loss": 3.062119960784912,
+        "tokens": 393216
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07+L21",
+    "checkpoint": "CPT",
+    "context_len": 16384,
+    "disabled": "L7+L21",
+    "baseline_loss": 2.493997796859373,
+    "loss": 3.433086759273404,
+    "delta_loss": 0.9390889624140311,
+    "perplexity": 30.972098762089228,
+    "evaluated_tokens": 524256,
+    "windows": 32,
+    "eval_duration_s": 209.84522771835327,
+    "tokens_per_s": 2498.2984159336593,
+    "peak_vram_gib": 6.434299468994141,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.2003746032714844,
+        "tokens": 32736
+      },
+      "1024-4096": {
+        "loss": 3.1746718883514404,
+        "tokens": 98304
+      },
+      "4096-16384": {
+        "loss": 3.5170645713806152,
+        "tokens": 393216
+      }
+    }
+  },
+  {
+    "experiment_id": "baseline",
+    "checkpoint": "CPT",
+    "context_len": 32768,
+    "disabled": "none",
+    "baseline_loss": 2.52998050491368,
+    "loss": 2.52998050491368,
+    "delta_loss": 0.0,
+    "perplexity": 12.553261407367994,
+    "evaluated_tokens": 524272,
+    "windows": 16,
+    "eval_duration_s": 299.9599566459656,
+    "tokens_per_s": 1747.8066267984686,
+    "peak_vram_gib": 6.459636688232422,
+    "chunk": 2048,
+    "start_layer": 0,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.7415592670440674,
+        "tokens": 16368
+      },
+      "1024-4096": {
+        "loss": 2.4375996589660645,
+        "tokens": 49152
+      },
+      "4096-16384": {
+        "loss": 2.502701759338379,
+        "tokens": 196608
+      },
+      "16384-32768": {
+        "loss": 2.5545501708984375,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07",
+    "checkpoint": "CPT",
+    "context_len": 32768,
+    "disabled": "L7",
+    "baseline_loss": 2.52998050491368,
+    "loss": 3.0453107572946627,
+    "delta_loss": 0.5153302523809828,
+    "perplexity": 21.016561237912356,
+    "evaluated_tokens": 524272,
+    "windows": 16,
+    "eval_duration_s": 222.306645154953,
+    "tokens_per_s": 2358.3280636283725,
+    "peak_vram_gib": 6.4518585205078125,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.8972995281219482,
+        "tokens": 16368
+      },
+      "1024-4096": {
+        "loss": 2.7230658531188965,
+        "tokens": 49152
+      },
+      "4096-16384": {
+        "loss": 2.9781947135925293,
+        "tokens": 196608
+      },
+      "16384-32768": {
+        "loss": 3.1653103828430176,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L21",
+    "checkpoint": "CPT",
+    "context_len": 32768,
+    "disabled": "L21",
+    "baseline_loss": 2.52998050491368,
+    "loss": 3.1179842044663877,
+    "delta_loss": 0.5880036995527078,
+    "perplexity": 22.600775152345218,
+    "evaluated_tokens": 524272,
+    "windows": 16,
+    "eval_duration_s": 84.19276690483093,
+    "tokens_per_s": 6227.043239861946,
+    "peak_vram_gib": 6.418659210205078,
+    "chunk": 2048,
+    "start_layer": 21,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.0998079776763916,
+        "tokens": 16368
+      },
+      "1024-4096": {
+        "loss": 3.0147626399993896,
+        "tokens": 49152
+      },
+      "4096-16384": {
+        "loss": 3.076875686645508,
+        "tokens": 196608
+      },
+      "16384-32768": {
+        "loss": 3.169304370880127,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07+L21",
+    "checkpoint": "CPT",
+    "context_len": 32768,
+    "disabled": "L7+L21",
+    "baseline_loss": 2.52998050491368,
+    "loss": 3.708828684023834,
+    "delta_loss": 1.1788481791101542,
+    "perplexity": 40.80598182510458,
+    "evaluated_tokens": 524272,
+    "windows": 16,
+    "eval_duration_s": 222.48289465904236,
+    "tokens_per_s": 2356.459811454058,
+    "peak_vram_gib": 6.452844619750977,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.2139625549316406,
+        "tokens": 16368
+      },
+      "1024-4096": {
+        "loss": 3.188340902328491,
+        "tokens": 49152
+      },
+      "4096-16384": {
+        "loss": 3.54236102104187,
+        "tokens": 196608
+      },
+      "16384-32768": {
+        "loss": 3.962170124053955,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "baseline",
+    "checkpoint": "CPT",
+    "context_len": 65536,
+    "disabled": "none",
+    "baseline_loss": 2.6060155939840195,
+    "loss": 2.6060155939840195,
+    "delta_loss": 0.0,
+    "perplexity": 13.544974514388064,
+    "evaluated_tokens": 524280,
+    "windows": 8,
+    "eval_duration_s": 297.46403217315674,
+    "tokens_per_s": 1762.498800845984,
+    "peak_vram_gib": 6.490886688232422,
+    "chunk": 2048,
+    "start_layer": 0,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.739403486251831,
+        "tokens": 8184
+      },
+      "1024-4096": {
+        "loss": 2.48844313621521,
+        "tokens": 24576
+      },
+      "4096-16384": {
+        "loss": 2.5150694847106934,
+        "tokens": 98304
+      },
+      "16384-32768": {
+        "loss": 2.5394206047058105,
+        "tokens": 131072
+      },
+      "32768-65536": {
+        "loss": 2.6802759170532227,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07",
+    "checkpoint": "CPT",
+    "context_len": 65536,
+    "disabled": "L7",
+    "baseline_loss": 2.6060155939840195,
+    "loss": 3.046712660270994,
+    "delta_loss": 0.4406970662869747,
+    "perplexity": 21.046045079577937,
+    "evaluated_tokens": 524280,
+    "windows": 8,
+    "eval_duration_s": 231.84678101539612,
+    "tokens_per_s": 2261.3210228922026,
+    "peak_vram_gib": 6.480071067810059,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.889826536178589,
+        "tokens": 8184
+      },
+      "1024-4096": {
+        "loss": 2.7509775161743164,
+        "tokens": 24576
+      },
+      "4096-16384": {
+        "loss": 2.9670324325561523,
+        "tokens": 98304
+      },
+      "16384-32768": {
+        "loss": 3.139014959335327,
+        "tokens": 131072
+      },
+      "32768-65536": {
+        "loss": 3.0630645751953125,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L21",
+    "checkpoint": "CPT",
+    "context_len": 65536,
+    "disabled": "L21",
+    "baseline_loss": 2.6060155939840195,
+    "loss": 3.1875049454371034,
+    "delta_loss": 0.5814893514530839,
+    "perplexity": 24.22790202988034,
+    "evaluated_tokens": 524280,
+    "windows": 8,
+    "eval_duration_s": 89.40361404418945,
+    "tokens_per_s": 5864.192466994282,
+    "peak_vram_gib": 6.432819366455078,
+    "chunk": 2048,
+    "start_layer": 21,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.083723783493042,
+        "tokens": 8184
+      },
+      "1024-4096": {
+        "loss": 3.039853572845459,
+        "tokens": 24576
+      },
+      "4096-16384": {
+        "loss": 3.080565929412842,
+        "tokens": 98304
+      },
+      "16384-32768": {
+        "loss": 3.1636266708374023,
+        "tokens": 131072
+      },
+      "32768-65536": {
+        "loss": 3.2566285133361816,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07+L21",
+    "checkpoint": "CPT",
+    "context_len": 65536,
+    "disabled": "L7+L21",
+    "baseline_loss": 2.6060155939840195,
+    "loss": 3.7849042349889497,
+    "delta_loss": 1.1788886410049302,
+    "perplexity": 44.03145368419,
+    "evaluated_tokens": 524280,
+    "windows": 8,
+    "eval_duration_s": 231.2370002269745,
+    "tokens_per_s": 2267.2842126709147,
+    "peak_vram_gib": 6.481291770935059,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.1999599933624268,
+        "tokens": 8184
+      },
+      "1024-4096": {
+        "loss": 3.203141212463379,
+        "tokens": 24576
+      },
+      "4096-16384": {
+        "loss": 3.528496503829956,
+        "tokens": 98304
+      },
+      "16384-32768": {
+        "loss": 3.9671809673309326,
+        "tokens": 131072
+      },
+      "32768-65536": {
+        "loss": 3.8627209663391113,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "baseline",
+    "checkpoint": "CPT",
+    "context_len": 131072,
+    "disabled": "none",
+    "baseline_loss": 2.67586974616771,
+    "loss": 2.67586974616771,
+    "delta_loss": 0.0,
+    "perplexity": 14.524977390834497,
+    "evaluated_tokens": 524284,
+    "windows": 4,
+    "eval_duration_s": 326.1073136329651,
+    "tokens_per_s": 1607.7039001648502,
+    "peak_vram_gib": 6.551548004150391,
+    "chunk": 2048,
+    "start_layer": 0,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.603740930557251,
+        "tokens": 4092
+      },
+      "1024-4096": {
+        "loss": 2.5534770488739014,
+        "tokens": 12288
+      },
+      "4096-16384": {
+        "loss": 2.6341164112091064,
+        "tokens": 49152
+      },
+      "16384-32768": {
+        "loss": 2.516873359680176,
+        "tokens": 65536
+      },
+      "32768-65536": {
+        "loss": 2.7133898735046387,
+        "tokens": 131072
+      },
+      "65536-131072": {
+        "loss": 2.711550712585449,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07",
+    "checkpoint": "CPT",
+    "context_len": 131072,
+    "disabled": "L7",
+    "baseline_loss": 2.67586974616771,
+    "loss": 3.0668189586925663,
+    "delta_loss": 0.39094921252485637,
+    "perplexity": 21.473485868788458,
+    "evaluated_tokens": 524284,
+    "windows": 4,
+    "eval_duration_s": 260.1519091129303,
+    "tokens_per_s": 2015.299452491858,
+    "peak_vram_gib": 6.5432586669921875,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.7471189498901367,
+        "tokens": 4092
+      },
+      "1024-4096": {
+        "loss": 2.7703444957733154,
+        "tokens": 12288
+      },
+      "4096-16384": {
+        "loss": 3.0327577590942383,
+        "tokens": 49152
+      },
+      "16384-32768": {
+        "loss": 3.1101558208465576,
+        "tokens": 65536
+      },
+      "32768-65536": {
+        "loss": 3.090998888015747,
+        "tokens": 131072
+      },
+      "65536-131072": {
+        "loss": 3.069169044494629,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L21",
+    "checkpoint": "CPT",
+    "context_len": 131072,
+    "disabled": "L21",
+    "baseline_loss": 2.67586974616771,
+    "loss": 3.2711239009781514,
+    "delta_loss": 0.5952541548104415,
+    "perplexity": 26.340927307146526,
+    "evaluated_tokens": 524284,
+    "windows": 4,
+    "eval_duration_s": 103.6120924949646,
+    "tokens_per_s": 5060.065744985118,
+    "peak_vram_gib": 6.46468448638916,
+    "chunk": 2048,
+    "start_layer": 21,
+    "buckets": {
+      "0-1024": {
+        "loss": 2.9435250759124756,
+        "tokens": 4092
+      },
+      "1024-4096": {
+        "loss": 3.018458843231201,
+        "tokens": 12288
+      },
+      "4096-16384": {
+        "loss": 3.119227409362793,
+        "tokens": 49152
+      },
+      "16384-32768": {
+        "loss": 3.1328201293945312,
+        "tokens": 65536
+      },
+      "32768-65536": {
+        "loss": 3.2732174396514893,
+        "tokens": 131072
+      },
+      "65536-131072": {
+        "loss": 3.350090980529785,
+        "tokens": 262144
+      }
+    }
+  },
+  {
+    "experiment_id": "attention_L07+L21",
+    "checkpoint": "CPT",
+    "context_len": 131072,
+    "disabled": "L7+L21",
+    "baseline_loss": 2.67586974616771,
+    "loss": 3.8617407446288374,
+    "delta_loss": 1.1858709984611275,
+    "perplexity": 47.548048380611945,
+    "evaluated_tokens": 524284,
+    "windows": 4,
+    "eval_duration_s": 260.2107355594635,
+    "tokens_per_s": 2014.843849054761,
+    "peak_vram_gib": 6.543046951293945,
+    "chunk": 2048,
+    "start_layer": 7,
+    "buckets": {
+      "0-1024": {
+        "loss": 3.0588254928588867,
+        "tokens": 4092
+      },
+      "1024-4096": {
+        "loss": 3.1527228355407715,
+        "tokens": 12288
+      },
+      "4096-16384": {
+        "loss": 3.526470184326172,
+        "tokens": 49152
+      },
+      "16384-32768": {
+        "loss": 3.9047656059265137,
+        "tokens": 65536
+      },
+      "32768-65536": {
+        "loss": 3.8513259887695312,
+        "tokens": 131072
+      },
+      "65536-131072": {
+        "loss": 3.9648237228393555,
+        "tokens": 262144
+      }
+    }
+  }
+]

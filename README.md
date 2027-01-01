@@ -33,6 +33,11 @@ git clone https://github.com/serda-dev/jamba-ablation-test mamba-cpt-tr/ablation
 | `run_all.sh` | full sweep: 2 checkpoints x 2 validation sets, then `report.py` |
 | `report.py` | `results/all_results.csv`, `results/summary.md`, plots in `results/plots/` |
 | `REPORT.md` | technical report |
+| `prepare_long_data.py` | long Turkish texts from Wikisource (≥131072 tokens each) into `data/long/` |
+| `run_long_context.py` | attention-only ablation (L7, L21, both) at 16k–128k context with a streamed Mamba/attention forward that fits in 8 GB; `--verify`, `--profile` |
+| `run_long_all.sh` | verify + profile + CPT and SFT long-context runs, then `report_long.py` |
+| `report_long.py` | `results/summary_long.md`, long-context plots |
+| `REPORT_LONG.md` | long-context technical report |
 
 ## Run
 

@@ -1,0 +1,60 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 82.39it/s]
+4 docs x 131072 tokens: ['Nutuk', 'Girid Cezire Tarihi', 'Devlet Memurları Kanunu', 'Sevr Antlaşması']
+[verify] fp32 model.layers.1.mamba: 4096 tokens in chunks of 1000, max rel err 8.59e-07
+[verify] fp32 model.layers.7.self_attn: 4096 tokens in chunks of 1000, max rel err 8.62e-07
+[verify] attn off=- chunk=2048: native 2.558424 stream 2.557955 |Δmean| 4.69e-04 max|Δtoken| 3.09e-01
+[verify] attn off=- chunk=1000: native 2.558424 stream 2.557562 |Δmean| 8.62e-04 max|Δtoken| 2.49e-01
+[verify] attn off=[7, 21] chunk=2048: native 2.999836 stream 2.998940 |Δmean| 8.96e-04 max|Δtoken| 3.13e-01
+[verify] attn off=[7, 21] chunk=1000: native 2.999836 stream 2.999792 |Δmean| 4.39e-05 max|Δtoken| 3.34e-01
+[verify] attn off=[21]: resumed from layer 21 vs full recompute, max|Δtoken| 0.00e+00
+[verify] attn off=[7, 21]: resumed from layer 7 vs full recompute, max|Δtoken| 0.00e+00
+[verify] OK
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 80.44it/s]
+4 docs x 131072 tokens: ['Nutuk', 'Girid Cezire Tarihi', 'Devlet Memurları Kanunu', 'Sevr Antlaşması']
+[profile] {'mode': 'native_hf', 'context_len': 4096, 'chunk': None, 'seconds': 1.89, 'tokens_per_s': 2162, 'peak_vram_gib': 6.382}
+[profile] {'mode': 'native_hf', 'context_len': 8192, 'chunk': None, 'seconds': None, 'tokens_per_s': None, 'peak_vram_gib': 'OOM'}
+[profile] {'mode': 'stream', 'context_len': 32768, 'chunk': 1024, 'seconds': 16.99, 'tokens_per_s': 1929, 'peak_vram_gib': 6.288}
+[profile] {'mode': 'stream', 'context_len': 32768, 'chunk': 2048, 'seconds': 16.89, 'tokens_per_s': 1940, 'peak_vram_gib': 6.45}
+[profile] {'mode': 'stream', 'context_len': 32768, 'chunk': 4096, 'seconds': 16.73, 'tokens_per_s': 1958, 'peak_vram_gib': 6.486}
+[profile] {'mode': 'stream', 'context_len': 32768, 'chunk': 8192, 'seconds': None, 'tokens_per_s': None, 'peak_vram_gib': 'OOM'}
+[profile] {'mode': 'stream', 'context_len': 16384, 'chunk': 2048, 'seconds': 8.3, 'tokens_per_s': 1975, 'peak_vram_gib': 6.433}
+[profile] {'mode': 'stream', 'context_len': 32768, 'chunk': 2048, 'seconds': 17.24, 'tokens_per_s': 1901, 'peak_vram_gib': 6.45}
+[profile] {'mode': 'stream', 'context_len': 65536, 'chunk': 2048, 'seconds': 37.01, 'tokens_per_s': 1771, 'peak_vram_gib': 6.48}
+[profile] {'mode': 'stream', 'context_len': 131072, 'chunk': 2048, 'seconds': 81.82, 'tokens_per_s': 1602, 'peak_vram_gib': 6.543}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 88.82it/s]
+4 docs x 131072 tokens: ['Nutuk', 'Girid Cezire Tarihi', 'Devlet Memurları Kanunu', 'Sevr Antlaşması']
+[ 16384] baseline               loss=2.4940 Δ=+0.0000 tok=524256 275s (from layer 0) vram=6.44GiB
+[ 16384] attention_L07          loss=2.9136 Δ=+0.4196 tok=524256 209s (from layer 7) vram=6.43GiB
+[ 16384] attention_L21          loss=3.0526 Δ=+0.5586 tok=524256 78s (from layer 21) vram=6.41GiB
+[ 16384] attention_L07+L21      loss=3.4331 Δ=+0.9391 tok=524256 210s (from layer 7) vram=6.43GiB
+[ 32768] baseline               loss=2.5300 Δ=+0.0000 tok=524272 300s (from layer 0) vram=6.46GiB
+[ 32768] attention_L07          loss=3.0453 Δ=+0.5153 tok=524272 222s (from layer 7) vram=6.45GiB
+[ 32768] attention_L21          loss=3.1180 Δ=+0.5880 tok=524272 84s (from layer 21) vram=6.42GiB
+[ 32768] attention_L07+L21      loss=3.7088 Δ=+1.1788 tok=524272 222s (from layer 7) vram=6.45GiB
+[ 65536] baseline               loss=2.6060 Δ=+0.0000 tok=524280 297s (from layer 0) vram=6.49GiB
+[ 65536] attention_L07          loss=3.0467 Δ=+0.4407 tok=524280 232s (from layer 7) vram=6.48GiB
+[ 65536] attention_L21          loss=3.1875 Δ=+0.5815 tok=524280 89s (from layer 21) vram=6.43GiB
+[ 65536] attention_L07+L21      loss=3.7849 Δ=+1.1789 tok=524280 231s (from layer 7) vram=6.48GiB
+[131072] baseline               loss=2.6759 Δ=+0.0000 tok=524284 326s (from layer 0) vram=6.55GiB
+[131072] attention_L07          loss=3.0668 Δ=+0.3909 tok=524284 260s (from layer 7) vram=6.54GiB
+[131072] attention_L21          loss=3.2711 Δ=+0.5953 tok=524284 104s (from layer 21) vram=6.46GiB
+[131072] attention_L07+L21      loss=3.8617 Δ=+1.1859 tok=524284 260s (from layer 7) vram=6.54GiB
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  8.92it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 14.39it/s]
+4 docs x 131072 tokens: ['Nutuk', 'Girid Cezire Tarihi', 'Devlet Memurları Kanunu', 'Sevr Antlaşması']
+[ 16384] baseline               loss=2.4410 Δ=+0.0000 tok=524256 268s (from layer 0) vram=6.44GiB
+[ 16384] attention_L07          loss=2.8542 Δ=+0.4131 tok=524256 204s (from layer 7) vram=6.43GiB
+[ 16384] attention_L21          loss=3.0895 Δ=+0.6485 tok=524256 76s (from layer 21) vram=6.41GiB
+[ 16384] attention_L07+L21      loss=3.4461 Δ=+1.0051 tok=524256 204s (from layer 7) vram=6.43GiB
+[ 32768] baseline               loss=2.4766 Δ=+0.0000 tok=524272 280s (from layer 0) vram=6.46GiB
+[ 32768] attention_L07          loss=3.0116 Δ=+0.5350 tok=524272 215s (from layer 7) vram=6.45GiB
+[ 32768] attention_L21          loss=3.1643 Δ=+0.6877 tok=524272 81s (from layer 21) vram=6.42GiB
+[ 32768] attention_L07+L21      loss=3.7899 Δ=+1.3133 tok=524272 214s (from layer 7) vram=6.45GiB
+[ 65536] baseline               loss=2.5432 Δ=+0.0000 tok=524280 360s (from layer 0) vram=6.49GiB
+[ 65536] attention_L07          loss=3.0702 Δ=+0.5269 tok=524280 276s (from layer 7) vram=6.48GiB
+[ 65536] attention_L21          loss=3.2584 Δ=+0.7151 tok=524280 102s (from layer 21) vram=6.43GiB
+[ 65536] attention_L07+L21      loss=3.9632 Δ=+1.4200 tok=524280 268s (from layer 7) vram=6.48GiB
+[131072] baseline               loss=2.6264 Δ=+0.0000 tok=524284 324s (from layer 0) vram=6.55GiB
+[131072] attention_L07          loss=3.1362 Δ=+0.5098 tok=524284 259s (from layer 7) vram=6.54GiB
+[131072] attention_L21          loss=3.3632 Δ=+0.7368 tok=524284 103s (from layer 21) vram=6.46GiB
+[131072] attention_L07+L21      loss=4.1540 Δ=+1.5276 tok=524284 257s (from layer 7) vram=6.54GiB
+wrote /run/media/serda/home_extra/projects/mamba-cpt-tr/ablation/results/summary_long.md
