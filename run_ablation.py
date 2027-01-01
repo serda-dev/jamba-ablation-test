@@ -26,20 +26,22 @@ import csv
 import importlib.util
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
-SFT_REPO = Path("/run/media/serda/home_extra/projects/jamba-sft")
+# jamba-sft checkout, by default a sibling of the mamba-turkish-cptraining checkout (see README)
+SFT_REPO = Path(os.environ.get("JAMBA_SFT_REPO", HERE.parent.parent / "jamba-sft"))
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(HERE))
 
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
-from checkpoints import CHECKPOINTS  # noqa: E402
+from checkpoints import CHECKPOINTS, public_path  # noqa: E402
 from src.data.tokenize_pack import pack_and_tokenize  # noqa: E402
 from src.model.load import load_model, load_tokenizer  # noqa: E402
 
@@ -307,7 +309,7 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     exps = [e for e in experiments(model) if e["component"] == "none" or not args.only or e["component"] in args.only]
     (out_dir / "run_config.json").write_text(json.dumps({
-        "checkpoint": args.checkpoint, "checkpoint_path": ckpt_path, "dataset": args.dataset,
+        "checkpoint": args.checkpoint, "checkpoint_path": public_path(ckpt_path), "dataset": args.dataset,
         "data_manifest": json.loads((HERE / "data" / "manifest.json").read_text())[f"{args.dataset}_val"]["sha256"],
         "seq_len": args.seq_len, "limit": limit, "batch_tokens": args.batch_tokens, "num_batches": len(batches),
         "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "experiments": len(exps)}, indent=2) + "\n")

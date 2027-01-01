@@ -11,9 +11,11 @@ The scripts reuse loading, tokenization and data code instead of copying it, so
 this repository must be checked out as the `ablation/` folder of
 [mamba-turkish-cptraining](https://github.com/serda-dev/mamba-turkish-cptraining)
 (branch `jamba-cpt`, imports `src.model.load` and `src.data.tokenize_pack`), with
-the `jamba-sft` repository as a sibling of that checkout (`SFT_REPO` in
-`run_ablation.py` / `prepare_eval_data.py`). Checkpoint paths: `checkpoints.py`
-or `JAMBA_CPT_PATH` / `JAMBA_SFT_PATH`.
+the `jamba-sft` repository as a sibling of that checkout (override with
+`JAMBA_SFT_REPO`). Checkpoint paths are not stored in the repository: set
+`JAMBA_CPT_PATH` / `JAMBA_SFT_PATH` to the local checkpoint folders (see
+`checkpoints.py`). Result files record only the HF cache snapshot name or the
+folder name, never the full local path.
 
 ```bash
 git clone -b jamba-cpt https://github.com/serda-dev/mamba-turkish-cptraining mamba-cpt-tr
@@ -44,6 +46,7 @@ git clone https://github.com/serda-dev/jamba-ablation-test mamba-cpt-tr/ablation
 ```bash
 bash ablation/setup_env.sh                    # once
 conda activate jamba_ablation
+export JAMBA_CPT_PATH=/path/to/Jamba2-3B-Turkish-snapshot JAMBA_SFT_PATH=/path/to/Jamba2-3B-Turkish-SFT-v1
 python ablation/smoke_test.py --checkpoint cpt
 python ablation/inspect_architecture.py --checkpoint cpt
 python ablation/prepare_eval_data.py

@@ -40,7 +40,7 @@ import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 from transformers.models.jamba import modeling_jamba as mj  # noqa: E402
 
-from checkpoints import CHECKPOINTS  # noqa: E402
+from checkpoints import CHECKPOINTS, public_path  # noqa: E402
 from run_ablation import assert_no_hooks, zero_branch  # noqa: E402
 from src.model.load import load_model, load_tokenizer  # noqa: E402
 
@@ -411,7 +411,7 @@ def main() -> int:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "run_config.json").write_text(json.dumps({
-        "checkpoint": args.checkpoint, "checkpoint_path": path, "lengths": args.lengths, "chunk": args.chunk,
+        "checkpoint": args.checkpoint, "checkpoint_path": public_path(path), "lengths": args.lengths, "chunk": args.chunk,
         "docs": [{"title": d["title"], "tokens": d["ids"].numel()} for d in docs],
         "torch": torch.__version__, "gpu": torch.cuda.get_device_name()}, indent=2, ensure_ascii=False))
     results = []

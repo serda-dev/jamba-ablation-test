@@ -1,6 +1,6 @@
 {
   "checkpoint": "sft",
-  "checkpoint_path": "/run/media/serda/home_extra/models/Jamba2-3B-Turkish-SFT-v1",
+  "checkpoint_path": "Jamba2-3B-Turkish-SFT-v1",
   "lengths": [
     16384,
     32768,

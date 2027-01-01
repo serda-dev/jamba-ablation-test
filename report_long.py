@@ -149,7 +149,7 @@ def main():
                                                                 for e in EXP_COLORS) + " |")
         md += ["", f"![lengths](plots/{run.name}_lengths.png)", "", f"![buckets](plots/{run.name}_buckets.png)", ""]
     (RESULTS / "summary_long.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("wrote", RESULTS / "summary_long.md")
+    print("wrote", (RESULTS / "summary_long.md").relative_to(HERE.parent))
 
 
 if __name__ == "__main__":

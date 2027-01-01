@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import random
 from pathlib import Path
 
@@ -26,7 +27,8 @@ import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
 HERE = Path(__file__).resolve().parent
-SFT_REPO = Path("/run/media/serda/home_extra/projects/jamba-sft")
+# jamba-sft checkout, by default a sibling of the mamba-turkish-cptraining checkout (see README)
+SFT_REPO = Path(os.environ.get("JAMBA_SFT_REPO", HERE.parent.parent / "jamba-sft"))
 FINEWEB2 = {"repo": "HuggingFaceFW/fineweb-2", "revision": "af9c13333eb981300149d5ca60a8e9d659b276b9",
             "file": "data/tur_Latn/test/000_00000.parquet"}
 SFT_SOURCE_REVISIONS = {  # snapshots present in the HF cache used by the SFT data prep
